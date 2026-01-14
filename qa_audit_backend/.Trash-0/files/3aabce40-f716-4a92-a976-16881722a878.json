@@ -1,0 +1,50 @@
+[
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "請給五個維修常見問題"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "請給五個維修常見問題"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "SMT維修常見問題與查詢條件說明"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "維修常見問題"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "維修常見問題"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "以下是五個常見的SMT維修問題：\n\n1. 電腦主機無法開機  \n2. 網路連線斷線問題  \n3. 軟體程式當機 crash  \n4. 硬體零件損壞更換  \n5. 系統驅動程式不兼容  \n\n如需查詢特定時間範圍的維修紀錄，請提供時間條件。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "請問產線回鍋情況"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "請提供查詢時間範圍，如近三個月或八月。"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "九月"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "九月"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "九月產線問題以位移最多，共1550次。"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "那八月呢？"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "那八月呢？"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "2025年8月產線回鍋情況統計如下：  \n- 位移問題最多，共5439次  \n- 原材不良次之，共4510次  \n- No Trouble found 約4169次  \n- AOI虛擬reason解碼前查詢location 約4142次  \n- 缺件問題約2118次  \n..."
+      }
+    ]
+  }
+]

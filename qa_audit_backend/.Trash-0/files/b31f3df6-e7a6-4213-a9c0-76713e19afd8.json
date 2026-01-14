@@ -1,0 +1,26 @@
+[
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "位移的解決方案"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "位移的解決方案"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "【摘要】  \nHDMI連接器位移因Z向限位不足，調整standoff高度並加膠支撐解決。\n[詳情]\n1. HDMI連接器位移因Z向限位不足，調整standoff高度並加膠支撐解決。(SFCW41227006C)  \n2. JDC41觸控屏失效問題因載台真空孔優化解決。(SFCW41109004B)  \n3. strip cover單邊偏移因左鐵件位移致間隙不足，需加強原材管控與檢驗。(SFCW41203028C)  \n4. TP下陷因尺寸不均，修正鐵件角度與熱熔溫度解決。(SFCW41130051D)  \n5. TEST1故障由TEST2引起，解決方案為TEST4。(SFCW50910001A)"
+      }
+    ]
+  }
+]

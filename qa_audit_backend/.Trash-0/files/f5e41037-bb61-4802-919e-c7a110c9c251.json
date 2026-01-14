@@ -1,0 +1,42 @@
+[
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "請問預熱一區是多少"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "波峰焊預熱一區正常，其他參數無異常。"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "請問預熱二區"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "請問預熱二區"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "【摘要】  \n預熱一區相關數據未直接提及，但維修紀錄顯示LCD亮點、亮線、黑點及閃屏問題需SQE查詢庫存並推動分析，Lattice sensor連線問題導致無數據，需重新製造中板Gerber。\n[詳情]\n1. AUO AC60001Y49L LCD 亮點、亮線、黑點問題均需 SQE 查詢庫存、分析並更新 5C 報告（SFCW41226175E/SFCW41227038E/SFCW41227039E）  \n2. BOE AC60001T2TL LCD 閃屏需 SQE 查詢庫存並推動廠商分析與提供 FACA（SFCW41227046E）  \n3. Lattice sensor 連線問題導致無數據，需重新製造中板 Gerber（SFCW41025024B）"
+      }
+    ]
+  }
+]

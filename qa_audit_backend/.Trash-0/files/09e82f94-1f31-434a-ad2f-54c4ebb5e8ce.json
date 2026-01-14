@@ -1,0 +1,34 @@
+[
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "請問預熱一區是多少?"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "波峰焊预热各区温度正常。"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "請問預熱二區是多少"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "設備名稱：波峰焊  \n預熱二區：170  \n\n預熱二區的參數在正常範圍內。\n"
+      }
+    ]
+  }
+]

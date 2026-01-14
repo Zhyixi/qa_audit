@@ -1,0 +1,66 @@
+[
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "4D40，HDW20 的維修紀錄"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": ""
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "HDW20 Error 4D40 維修紀錄"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "HDW20 Error 4D40 維修紀錄"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "查詢時間範圍請明確指定，例如近三個月或八月。"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "近2個月"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "近2個月"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": ""
+      }
+    ]
+  }
+]

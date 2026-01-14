@@ -1,0 +1,105 @@
+services:
+  # --- 基礎建設: ElasticSearch ---
+  qa_audit_elasticsearch:
+    image: elasticsearch:9.0.1
+    container_name: qa_audit_elasticsearch_${ENV}
+    environment:
+      - node.name=elasticsearch
+      - discovery.type=single-node
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - path.repo=/usr/share/elasticsearch/snapshots
+      - path.logs=/usr/share/elasticsearch/logs
+      - xpack.security.enabled=true
+      - ELASTIC_PASSWORD=123456789
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    # 這裡只掛載資料卷 (Data Volume)，不掛載原始碼
+    volumes:
+      - ./qa_audit_elasticsearch/elasticsearch-data:/usr/share/elasticsearch/data
+      - ./qa_audit_elasticsearch/snapshots:/usr/share/elasticsearch/snapshots
+      - ./qa_audit_elasticsearch/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml
+      - ./qa_audit_elasticsearch/elasticsearch-analysis-ik-9.0.1.zip:/usr/share/elasticsearch/elasticsearch-analysis-ik-9.0.1.zip
+      - ./db/logs/es_logs:/usr/share/elasticsearch/logs
+    networks:
+      - qa_audit_network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -u elastic:123456789 -f http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  # --- 初始化腳本 ---
+  qa_audit_elasticsearch_setup:
+    image: curlimages/curl
+    container_name: qa_audit_elasticsearch_setup_${ENV}
+    depends_on:
+      qa_audit_elasticsearch:
+        condition: service_healthy
+    networks:
+      - qa_audit_network
+    command: >
+      sh -c "
+      echo 'Waiting for ES...';
+      curl -X POST -u elastic:123456789 'http://qa_audit_elasticsearch:9200/_security/user/kibana_system/_password' -H 'Content-Type: application/json' -d '{ \"password\": \"123456789\" }';
+      echo 'Password for kibana_system set successfully.';
+      "
+
+  # --- 基礎建設: Kibana ---
+  qa_audit_kibana:
+    image: kibana:9.0.1
+    container_name: qa_audit_kibana_${ENV}
+    restart: always
+    environment:
+      - ELASTICSEARCH_HOSTS=http://qa_audit_elasticsearch:9200
+      - ELASTICSEARCH_USERNAME=kibana_system
+      - ELASTICSEARCH_PASSWORD=123456789
+      - xpack.security.encryptionKey=changesecretkey1234567890!changesecret
+      - xpack.encryptedSavedObjects.encryptionKey=changesecretkey1234567890!secretobj
+      - xpack.reporting.encryptionKey=changesecretkey1234567890!reporting
+    networks:
+      - qa_audit_network
+    depends_on:
+      - qa_audit_elasticsearch
+
+  # --- 主程式 Backend ---
+  qa_audit_backend:
+    build:
+      context: .
+      dockerfile: qa_audit_backend/python_env/Dockerfile
+      args:
+        - http_proxy=http://10.110.16.62:8080
+        - https_proxy=http://10.110.16.62:8080
+    image: qa_audit_backend:latest
+    init: true
+    container_name: ${project_prefix}_backend_${ENV}
+    working_dir: /app
+    restart: always
+    # 這裡只放「不會變」的環境變數 (如 Nvidia 設定, Proxy)
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+      - NVIDIA_MPS_ACTIVE_THREAD_PERCENTAGE=80
+      - http_proxy=http://10.110.16.62:8080
+      - https_proxy=http://10.110.16.62:8080
+      - NO_PROXY=localhost,127.0.0.1,qa_audit_jaeger,qa_audit_mongo,qa_audit_redis,qa_audit_backend,qa_audit_frontend,10.110.209.10
+      - no_proxy=localhost,127.0.0.1,qa_audit_jaeger,qa_audit_mongo,qa_audit_redis,qa_audit_backend,qa_audit_frontend,10.110.209.10
+      - LANGSMITH_TRACING=false
+      - LANGSMITH_PROJECT="langchain-academy"
+      - HF_HOME=/app/models
+      - LLAMA_INDEX_CACHE_DIR=/app/llama_index_cache
+    runtime: nvidia
+    entrypoint: /app/entrypoint.sh
+    networks:
+      - qa_audit_network
+
+networks:
+  qa_audit_network:
+    driver: bridge
+    name: ${network_name}

@@ -1,0 +1,66 @@
+[
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "產線回鍋數量"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "請提供查詢時間範圍，如近三個月或八月。"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "九月"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "九月"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "九月產線回鍋次數統計摘要。"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "八月呢"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "text": "八月呢"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "text": "八月的產線回鍋數量統計如下：  \n- 位移：5439件  \n- 原材不良：4510件  \n- No Trouble found：4169件  \n- AOI 虛擬reason.修護解碼前查詢location：4142件  \n- 缺件：2118件  \n..."
+      }
+    ]
+  }
+]
