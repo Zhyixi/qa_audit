@@ -4,7 +4,7 @@ import os, sys, re
 sys.path.extend(['.', '..'])
 from repositories.repositories import TableManagerRepository
 import logging
-from aws_agent.utils import make_arrow_compatible
+import pandas as pd
 
 
 
@@ -13,6 +13,36 @@ class DBService():
         super().__init__()
         self.table_repo = table_repo
     
+    
+    def make_arrow_compatible(self, df):
+        
+        for col in df.columns:
+            if col == "REPAIR_TIME":
+                try:
+                    df[col] = df[col].str.split().str[0]
+                    df[col] = pd.to_datetime(df[col])
+                    df[col] = df[col].astype("string")
+                except AttributeError as e:
+                    print(f"{e}")
+                    df[col] = df[col].astype("string")
+                    pass
+            data_type = df[col].dtype
+            if data_type == 'object':
+                # 嘗試將列轉換為 string 類型
+                try:
+                    df[col] = df[col].astype('string')
+                except Exception as e:
+                    print(f"Failed to convert column {col} to string: {e}")
+            elif data_type == 'float64':
+                try:
+                    df[col] = df[col].astype('float')
+                except Exception as e:
+                    print(f"Failed to convert column {col} to float32: {e}")
+            elif df[col].dtype == 'int64':
+                # 嘗試將列轉換為 int32 類型
+                pass
+        return df
+
     
     def get_repair_data(self):
         """
@@ -111,7 +141,7 @@ class DBService():
             # 執行原始 SQL 查詢，並取得結果為 DataFrame
             df = self.table_repo.execute_raw_sql(query_str)
             # 將 DataFrame 轉換為 Arrow 相容格式（通常是型別轉換）
-            df = make_arrow_compatible(df)
+            df = self.make_arrow_compatible(df)
         except Exception as e:
             raise e
         # 回傳查詢結果

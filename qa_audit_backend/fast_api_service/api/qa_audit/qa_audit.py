@@ -21,15 +21,14 @@ logger = logging.getLogger(__name__)  # __name__ = "services.db"
 
 router = APIRouter(prefix="/api/v1/qa_audit", tags=["qa_audit"])
 
-# , 
 
-route = get_url_path(url=urls.sim_compare)
+route = get_url_path(url=urls.qpa_compare)
 @router.post(route, tags=["qa_audit"], status_code=status.HTTP_200_OK)
 @inject
-async def sim_compare(input_para:CompareSchema, qa_service: QAService = Depends(Provide[Container.qa_service])):
+async def qpa_compare(input_para:CompareSchema, qa_service: QAService = Depends(Provide[Container.qa_service])):
     try:
         params = input_para.model_dump()
-        response = qa_service.compare(params)
+        response = await qa_service.compare(params)
         return response
     except Exception as e:
         endpoint = route

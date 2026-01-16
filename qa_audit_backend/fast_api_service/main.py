@@ -20,12 +20,12 @@ import warnings
 warnings.simplefilter("always", ResourceWarning)
 pd.set_option('display.max_rows', None)
 pd.set_option('display.max_columns', None)
-init_logging(f'faca_api')
+init_logging(f'qa_audit')
 ## Swagger 文件設定
 tags_metadata = [
     {
-        "name": "pefaca_api",
-        "description": "與 PEFACA 相關的查詢與操作 API。",
+        "name": "peqa_audit",
+        "description": "與 QPA 相關的查詢與操作 API。",
     }
 ]
 

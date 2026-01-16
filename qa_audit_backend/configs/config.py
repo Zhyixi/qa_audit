@@ -111,7 +111,7 @@ class ServiceUrls:
     def __init__(self, settings: Settings):
         base = f"http://{settings.BACKEND_IP}:{settings.BACKEND_PORT}"
         self.check_backend = f"{base}/check_backend"
-        self.sim_compare = f"{base}/sim_compare"
+        self.qpa_compare = f"{base}/qpa_compare"
 
 # 初始化 URL 物件
 urls = ServiceUrls(settings)

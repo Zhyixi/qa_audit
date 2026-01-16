@@ -24,6 +24,7 @@ import pandas as pd
 import json
 import pickle
 from elasticsearch import AsyncElasticsearch
+from elasticsearch.helpers import async_bulk  # 必須引入這個
 
 
 class MongoRepository:
@@ -101,16 +102,13 @@ class ElasticsearchManagerRepository:
         await self.es.close()
     
     async def conn_healthy(self):
-        is_connected = await self.es.ping()
-        if is_connected:
-            return True
-        else:
-            return False
+        return await self.es.ping()
             
     async def index_exists(self, index_name:str) -> bool:
+        # 加上 ignore 404 防止在某些舊版 driver 報錯
         exists = await self.es.indices.exists(index=index_name)
         logging.info(f"Index '{index_name}' exists: {exists}")
-        return exists
+        return bool(exists)
 
     async def delete_index(self, index_name:str) -> bool:
         if await self.index_exists(index_name):
@@ -123,24 +121,32 @@ class ElasticsearchManagerRepository:
         body = {"mappings": mapping}
         if settings:
             body["settings"] = settings
+        # 這裡會建立 Index
         await self.es.indices.create(index=index_name, body=body)
         logging.info(f"Created index: {index_name}")
 
+    async def bulk_insert(self, actions: list, chunk_size: int = 500):
+        """新增這個方法來封裝 bulk 操作"""
+        try:
+            success, failed = await async_bulk(self.es, actions, chunk_size=chunk_size)
+            logging.info(f"Bulk insert finished. Success: {success}, Failed: {len(failed)}")
+            if failed:
+                logging.error(f"Sample failure: {failed[0]}")
+            return success, failed
+        except Exception as e:
+            logging.error(f"Bulk insert failed: {e}")
+            raise e
+
     async def update_chunk(self, content, doc_id, index_name):
-        pass
-        self.es.update(
+        await self.es.update(
             index=index_name,
             id=doc_id,
-            body={
-                "doc": {
-                    "content": content
-                }
-            }
+            body={"doc": {"content": content}}
         )
-        pass
 
-    async def test_analyzer(self, analyzer: str, text: str) -> dict:
-        return await self.es.indices.analyze(index=self.index_name, analyzer=analyzer, text=text)
+    async def test_analyzer(self, analyzer: str, text: str, index_name: str = None) -> dict:
+        # 修正: self.index_name 不存在，改為傳入參數
+        return await self.es.indices.analyze(index=index_name, analyzer=analyzer, text=text)
 
 
 class TableManagerRepository:

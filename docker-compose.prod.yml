@@ -1,0 +1,23 @@
+services:
+  qa_audit_elasticsearch:
+    ports:
+      - ${ES_PORT}:9200
+
+  qa_audit_kibana:
+    ports:
+      - ${KIBANA_PORT}:5601
+
+  qa_audit_backend:
+    env_file:
+      - prod.env
+    ports:
+      - "${BACKEND_PORT}:44000"
+    volumes:
+      - ./${project_prefix}_backend:/app
+      - ./data:/app/data
+      - ./db:/app/db
+      - ./rag_doc:/app/rag_doc
+      - ./prod.env:/app/prod.env
+      - ./example.env:/app/example.env
+      - ./docker-compose.prod.yml:/app/docker-compose.prod.yml
+      - ./docker-compose.yml:/app/docker-compose.yml

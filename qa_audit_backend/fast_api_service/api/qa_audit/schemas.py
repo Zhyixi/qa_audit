@@ -1,10 +1,9 @@
 from pydantic import BaseModel, Field
-from typing import Optional
+from typing import Optional, List
 
 class CompareSchema(BaseModel):
     role: Optional[str | None] = Field(default=None, example="10038437", description="使用者員工編號, 須由前端傳入")
-    Plant_1:str = Field(..., example="CCD", description="第一組資料：廠區代碼")
-    Plant_2:str = Field(..., example="CTY", description="第二組資料：廠區代碼")
+    Plant:List[str] = Field(..., example=["CCD","CTY", "CKS"], description="廠區代碼")
     LineType: Optional[str | None] = Field(default=None, example="PACKA", description="第一組資料：線別類型")
     Model: Optional[str | None] = Field(default=None, example="FDI46", description="第一組資料：機種名稱")
     QPAType: Optional[str | None] = Field(default=None, example="AP QPA", description="第一組資料：稽核類型 (QPA Type)")

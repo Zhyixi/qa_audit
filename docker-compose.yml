@@ -73,23 +73,22 @@ services:
       context: .
       dockerfile: qa_audit_backend/python_env/Dockerfile
       args:
-        - http_proxy=http://10.110.16.62:8080
-        - https_proxy=http://10.110.16.62:8080
+        - http_proxy=${http_proxy}
+        - https_proxy=${https_proxy}
     image: qa_audit_backend:latest
     init: true
     container_name: ${project_prefix}_backend_${ENV}
     working_dir: /app
     restart: always
-    # 這裡只放「不會變」的環境變數 (如 Nvidia 設定, Proxy)
     environment:
       - NVIDIA_VISIBLE_DEVICES=all
       - NVIDIA_DRIVER_CAPABILITIES=compute,utility
       - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
       - NVIDIA_MPS_ACTIVE_THREAD_PERCENTAGE=80
-      - http_proxy=http://10.110.16.62:8080
-      - https_proxy=http://10.110.16.62:8080
-      - NO_PROXY=localhost,127.0.0.1,qa_audit_jaeger,qa_audit_mongo,qa_audit_redis,qa_audit_backend,qa_audit_frontend,10.110.209.10
-      - no_proxy=localhost,127.0.0.1,qa_audit_jaeger,qa_audit_mongo,qa_audit_redis,qa_audit_backend,qa_audit_frontend,10.110.209.10
+      - http_proxy=${http_proxy}
+      - https_proxy=${https_proxy}
+      - NO_PROXY=localhost,127.0.0.1,qa_audit_redis,qa_audit_backend
+      - no_proxy=localhost,127.0.0.1,qa_audit_redis,qa_audit_backend
       - LANGSMITH_TRACING=false
       - LANGSMITH_PROJECT="langchain-academy"
       - HF_HOME=/app/models

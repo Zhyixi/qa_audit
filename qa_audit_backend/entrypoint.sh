@@ -4,6 +4,7 @@ if [ "$ENV" == "prod" ]; then
     cd fast_api_service
     uvicorn main:app --host 0.0.0.0 --port 44000 --reload --reload-exclude "unsloth_compiled_cache/*"
     cd ..
+    # sleep infinity
     wait
 elif [ "$ENV" == "dev" ]; then
     set -e  # 若任何指令出錯則中止

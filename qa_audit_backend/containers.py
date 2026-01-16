@@ -31,11 +31,6 @@ class Container(containers.DeclarativeContainer): # 定義宣告式容器
         reasoning=True,
         base_url='http://10.110.209.15:11434')
     
-    vllm_sql_llm = providers.Singleton(vllm_general_model,
-                                       api_key = "not-needed",
-                                        base_url = "http://10.129.128.71:8080/v1",
-                                        model_id="huggingface/hub/models--Qwen--Qwen3-8B/snapshots/9c925d64d72725edaf899c6cb9c377fd0709d9c5")
-    
     vllm_general_llm = providers.Singleton(vllm_general_model,
                                        api_key = "not-needed",
                                         base_url = "http://10.129.128.71:8080/v1",
@@ -49,9 +44,8 @@ class Container(containers.DeclarativeContainer): # 定義宣告式容器
         max_retries=2,
         api_key="EMPTY",
         base_url="http://10.129.128.71:8080/v1")
-    pass
     
-    pass
+    #TEST!
     es_client = providers.Singleton(AsyncElasticsearch,
                                     hosts=[f"http://{settings.es_ip}:{settings.es_port}"],
                                     basic_auth=("elastic", "123456789"))
